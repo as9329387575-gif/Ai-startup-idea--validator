@@ -1,0 +1,648 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI Startup Idea Validator | Free Business Idea Validation Tool</title>
+  <meta name="description" content="Free AI startup idea validator: analyze business feasibility, market demand, competition & viability. Instant client-side validation for entrepreneurs.">
+  <meta name="keywords" content="startup idea validator, ai business idea validation tool, validate business idea online, startup feasibility analysis tool, business idea analyzer free, startup viability checker">
+  <meta name="author" content="Startup Validator">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://as9329387575.github.io/startup-validator">
+  <!-- Open Graph / social meta -->
+  <meta property="og:title" content="AI Startup Idea Validator – Free Instant Analysis">
+  <meta property="og:description" content="Validate your startup idea with our AI-powered (client-side) tool. Get clarity score, risk overview, and next steps.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://as9329387575.github.io/startup-validator">
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Startup+Idea+Validator">
+  <style>
+    /* ----- MODERN RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --bg-light: #f9fafc;
+      --white: #ffffff;
+      --dark-blue: #0a2540;
+      --accent-blue: #3a6ea5;
+      --gradient: linear-gradient(145deg, #0a2540, #1b3b5c);
+      --soft-gray: #f0f3f8;
+      --border-light: #e2e8f0;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --success: #0f7b6b;
+      --warning: #b45309;
+      --risk: #9d1f3c;
+      --shadow-sm: 0 8px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,20,40,0.02);
+      --shadow-card: 0 20px 35px -8px rgba(10,37,64,0.1), 0 5px 12px rgba(0,0,0,0.02);
+      --border-radius-card: 28px;
+      --border-radius-element: 18px;
+      --transition: all 0.2s ease;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2rem;
+    }
+
+    /* ----- AD PLACEHOLDERS (labeled) ----- */
+    .ad-banner {
+      background: var(--soft-gray);
+      border: 2px dashed var(--border-light);
+      border-radius: 18px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-sm);
+      font-size: 1.1rem;
+    }
+
+    .ad-sidebar {
+      background: var(--soft-gray);
+      border: 2px dashed var(--border-light);
+      border-radius: 20px;
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ----- HEADER & TYPOGRAPHY ----- */
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin: 1.5rem 0 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark-blue);
+      margin-bottom: 1rem;
+    }
+
+    /* ----- LAYOUT (desktop sidebar) ----- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 992px) {
+      .main-grid {
+        grid-template-columns: 1fr 320px;
+        align-items: start;
+      }
+      .sidebar-desktop {
+        display: block;
+      }
+    }
+
+    .sidebar-desktop {
+      display: none; /* hidden on mobile, block on desktop via media */
+    }
+    @media (min-width: 992px) {
+      .sidebar-desktop {
+        display: block;
+      }
+    }
+
+    /* ----- FORM CARD ----- */
+    .validator-card {
+      background: var(--white);
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 2rem 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .full-width {
+        grid-column: span 2;
+      }
+    }
+
+    .input-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark-blue);
+    }
+
+    input, select, textarea {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      transition: var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(58,110,165,0.15);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 18px rgba(10,37,64,0.2);
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255,255,255,0.05);
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px -8px rgba(10,37,64,0.3);
+    }
+
+    /* ----- RESULT SECTION (cards) ----- */
+    .result-area {
+      background: var(--white);
+      border-radius: var(--border-radius-card);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--shadow-card);
+      margin: 2.5rem 0;
+    }
+
+    .viability-score {
+      background: var(--gradient);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .score-number {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255,255,255,0.3);
+      height: 18px;
+      border-radius: 60px;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .progress-fill {
+      background: white;
+      height: 18px;
+      border-radius: 60px;
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .analysis-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-card {
+      background: var(--bg-light);
+      border-radius: 24px;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .info-card h4 {
+      font-size: 1.2rem;
+      color: var(--dark-blue);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: 30px;
+      padding: 0.3rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 0.8rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--dark-blue);
+      color: white;
+      border-color: var(--dark-blue);
+    }
+
+    .copy-all-btn {
+      background: var(--white);
+      border: 1px solid var(--dark-blue);
+      color: var(--dark-blue);
+      font-weight: 600;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      margin: 1rem 0 0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-all-btn:hover {
+      background: var(--dark-blue);
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- SEO CONTENT, FAQ, FORMS ----- */
+    .seo-text, .faq-section, .contact-section, .legal-grid {
+      background: var(--white);
+      border-radius: var(--border-radius-card);
+      padding: 2rem;
+      margin: 2.5rem 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.2rem 0;
+    }
+
+    .faq-question {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--dark-blue);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .legal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .footer-links a {
+      color: var(--dark-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* utility */
+    .text-muted-small { color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem; }
+    .disclaimer-note { background: #fef9e7; border-radius: 18px; padding: 1.2rem; border-left: 5px solid var(--warning); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- TOP BANNER AD 728x90 -->
+  <div class="ad-banner">📢 Ad Space – 728x90 (Your banner here)</div>
+
+  <h1>AI Startup Idea Validator – Analyze & Validate Your Business Idea Instantly</h1>
+  <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">Data-driven, instant, client‑side validation — no storage, no uploads.</p>
+
+  <!-- MAIN GRID (content + sidebar desktop) -->
+  <div class="main-grid">
+    <!-- left main column -->
+    <div>
+      <!-- INPUT FORM CARD -->
+      <div class="validator-card">
+        <form id="validatorForm">
+          <div class="form-grid">
+            <div class="input-field full-width"><label>1. Startup Idea Name *</label> <input type="text" id="ideaName" placeholder="e.g., EcoSort AI" required></div>
+            <div class="input-field full-width"><label>2. Problem It Solves *</label> <textarea id="problem" rows="2" placeholder="What pain point?" required></textarea></div>
+            <div class="input-field full-width"><label>3. Target Audience *</label> <textarea id="audience" rows="2" placeholder="Describe your ideal customer" required></textarea></div>
+            <div class="input-field"><label>4. Industry / Market</label> <input type="text" id="industry" placeholder="e.g., CleanTech"></div>
+            <div class="input-field"><label>5. Revenue Model</label> <input type="text" id="revenueModel" placeholder="Subscription, marketplace.."></div>
+            <div class="input-field"><label>6. Competitors (names)</label> <input type="text" id="competitors" placeholder="Top 2-3 players"></div>
+            <div class="input-field"><label>7. Est. Budget (USD)</label> <input type="text" id="budget" placeholder="e.g., 50k"></div>
+            <div class="input-field"><label>8. Stage</label> 
+              <select id="stage">
+                <option value="Idea Stage">Idea Stage</option><option value="MVP Stage">MVP Stage</option><option value="Early Revenue">Early Revenue</option>
+              </select>
+            </div>
+            <div class="input-field full-width"><label>9. Validation Focus</label>
+              <select id="focus">
+                <option value="Full Validation">Full Validation</option><option value="Market Demand">Market Demand</option><option value="Competition">Competition</option><option value="Monetization">Monetization</option><option value="Risk Assessment">Risk Assessment</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="validateBtn">🚀 Validate Startup Idea</button>
+        </form>
+      </div>
+
+      <!-- VALIDATION OUTPUT SECTION (hidden until first validation) -->
+      <div id="outputSection" class="result-area" style="display: none;">
+        <div class="viability-score">
+          <span style="font-size: 1.2rem; opacity: 0.9;">Overall Viability</span>
+          <div class="score-number" id="viabilityPercent">0%</div>
+          <div class="progress-bar-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end;"><button class="copy-all-btn" id="copyAllBtn">📋 Copy All Sections</button></div>
+        <div class="analysis-grid" id="analysisCards"></div>
+        <div class="text-muted-small disclaimer-note" style="margin-top: 2rem;">⚠️ Validation assistance tool only – not a guarantee of success.</div>
+      </div>
+
+      <!-- MID-CONTENT AD (below result) -->
+      <div class="ad-banner" id="midAd">📢 Ad Space – 728x90 (Mid‑content)</div>
+
+      <!-- SEO TEXT (long content) -->
+      <div class="seo-text">
+        <h2>Why startup validation matters</h2>
+        <p>9 out of 10 startups fail – mostly due to lack of market need. Validation de‑risks your idea before you invest time and capital. Our AI Startup Idea Validator simulates a first‑level feasibility check using heuristics based on problem clarity, audience specificity, competition, and monetization logic. All processing happens inside your browser: zero data is stored or uploaded.</p>
+        <h3>How to validate business ideas effectively</h3>
+        <p>Start with problem interviews, then build an MVP. Use this tool to get an outside perspective: the Problem‑Solution Fit analysis, Market Demand overview, and Competition summary help you spot blind spots. Combine with real customer conversations. The Viability Score is a relative indicator, not absolute truth.</p>
+        <h3>Market research basics & MVP testing strategies</h3>
+        <p>Good market research identifies total addressable market and customer pains. Pair this with lean experiments: landing pages, smoke tests, or concierge MVPs. Our validator highlights Strengths, Risks, and Opportunities to guide your next action steps.</p>
+        <p>Common startup failure reasons: no market need (42%), ran out of cash (29%), not the right team. Use this tool early to challenge your assumptions. Who should use it? Founders, side project builders, innovators, and students.</p>
+      </div>
+
+      <!-- FAQ SECTION -->
+      <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><div class="faq-question">1. What is an AI Startup Idea Validator?</div><div>It’s a client‑side tool that uses rules to analyze your inputs and give structured feedback on problem fit, market, competition, and risks.</div></div>
+        <div class="faq-item"><div class="faq-question">2. Is this tool free?</div><div>Yes, completely free, no hidden costs.</div></div>
+        <div class="faq-item"><div class="faq-question">3. Does it guarantee startup success?</div><div>No. It’s a educational indicator. Real success depends on execution, timing, and many variables.</div></div>
+        <div class="faq-item"><div class="faq-question">4. Can I use it before launching MVP?</div><div>Absolutely – ideal for idea and pre‑MVP stage.</div></div>
+        <div class="faq-item"><div class="faq-question">5. Does this tool store my business idea?</div><div>No. Everything runs locally in your browser. We never see or store your data.</div></div>
+        <div class="faq-item"><div class="faq-question">6. How accurate is the viability score?</div><div>The score is a heuristic based on your input patterns; treat it as a discussion starter, not a rating.</div></div>
+      </div>
+
+      <!-- CONTACT SECTION with formsubmit -->
+      <div class="contact-section">
+        <h2>Contact us</h2>
+        <form class="contact-form" action="https://formsubmit.co/as9329387575@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <textarea name="message" rows="4" placeholder="Your message" required></textarea>
+          <button type="submit" class="btn-primary" style="padding: 0.9rem 2rem; font-size: 1rem;">Send Message</button>
+        </form>
+      </div>
+
+      <!-- LEGAL: PRIVACY + TERMS inline -->
+      <div class="legal-grid">
+        <div>
+          <h3>Privacy Policy</h3>
+          <p>We do not store any startup ideas. All processing is client-side. Cookies may be used by third-party ads (Google AdSense). We never sell personal data. Contact: as9329387575@gmail.com</p>
+        </div>
+        <div>
+          <h3>Terms & Conditions</h3>
+          <p>Use at your own risk. Advice is for informational purposes. No liability for business decisions. Intellectual property remains with user. Governing law: [Your jurisdiction].</p>
+        </div>
+      </div>
+    </div> <!-- end main left -->
+
+    <!-- DESKTOP SIDEBAR (right) -->
+    <div class="sidebar-desktop">
+      <div class="ad-sidebar">📢 Ad Space – 300x250 (Sidebar)</div>
+      <div style="background:white; border-radius:28px; padding:1.8rem; box-shadow:var(--shadow-sm);">
+        <h3 style="margin-top:0;">Why validate?</h3>
+        <p>Validate fast, fail cheap, build smart. Use this tool alongside customer development.</p>
+        <p style="margin-bottom:0;">Our score reflects pattern matching – refine your inputs for better insights.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER AD -->
+  <div class="ad-banner" style="margin:2rem 0 1rem;">📢 Ad Space – 728x90 (Footer)</div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">Home</a> <a href="#">Privacy</a> <a href="#">Terms</a> <a href="#">Contact</a>
+    </div>
+    <p>© 2025 AI Startup Validator — Built for Entrepreneurs & Innovators</p>
+    <p style="font-size:0.8rem; opacity:0.7;">Client-side only · No storage · as9329387575@gmail.com</p>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const validateBtn = document.getElementById('validateBtn');
+    const outputDiv = document.getElementById('outputSection');
+    const viabilitySpan = document.getElementById('viabilityPercent');
+    const progressFill = document.getElementById('progressFill');
+    const analysisCards = document.getElementById('analysisCards');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+
+    // Helper to get form values
+    function getInputs() {
+      return {
+        name: document.getElementById('ideaName').value.trim() || 'Unnamed idea',
+        problem: document.getElementById('problem').value.trim() || 'Not specified',
+        audience: document.getElementById('audience').value.trim() || 'Not specified',
+        industry: document.getElementById('industry').value.trim() || 'General',
+        revenueModel: document.getElementById('revenueModel').value.trim() || 'Not defined',
+        competitors: document.getElementById('competitors').value.trim() || 'None mentioned',
+        budget: document.getElementById('budget').value.trim() || 'Unknown',
+        stage: document.getElementById('stage').value,
+        focus: document.getElementById('focus').value
+      };
+    }
+
+    // ---------- VALIDATION ENGINE ----------
+    function generateReport(data) {
+      // problem-solution fit analysis
+      const problemWords = data.problem.split(/\s+/).length;
+      const probClarity = data.problem.length > 20 ? (problemWords > 8 ? 'High' : 'Moderate') : 'Low';
+      const audienceSpecific = data.audience.split(/\s+/).length > 5 ? 'High' : (data.audience.length > 15 ? 'Moderate' : 'Low');
+      const compIntensity = data.competitors.toLowerCase().includes('none') || data.competitors === '' ? 'Low' : 
+                            (data.competitors.split(',').length > 2 ? 'High' : 'Moderate');
+      const monetPotential = (data.revenueModel.length > 5 && !data.revenueModel.toLowerCase().includes('not')) ? 'Medium-High' : 'Needs refinement';
+      
+      // strengths & risks
+      const strengths = [];
+      const risks = [];
+      if (probClarity === 'High') strengths.push('Problem clearly articulated');
+      else risks.push('Problem statement is vague');
+      if (audienceSpecific === 'High') strengths.push('Well-defined target audience');
+      else risks.push('Audience needs more specificity');
+      if (compIntensity === 'High') risks.push('Crowded competitive space');
+      else if (compIntensity === 'Moderate') strengths.push('Some competitors, you can differentiate');
+      else strengths.push('Low competition – blue ocean? Verify real demand.');
+      if (data.revenueModel.length > 5 && !data.revenueModel.includes('Not')) strengths.push('Revenue model considered');
+      else risks.push('Monetization not clearly defined');
+      if (data.budget !== 'Unknown' && parseInt(data.budget.replace(/[^0-9]/g,'')) > 20000) strengths.push('Budget seems meaningful');
+      else if (data.budget !== 'Unknown' && parseInt(data.budget.replace(/[^0-9]/g,'')) < 5000) risks.push('Very lean budget may limit speed');
+      
+      // opportunities
+      const opp = [];
+      if (data.industry) opp.push(`Leverage ${data.industry} trends`);
+      if (data.stage === 'Idea Stage') opp.push('Start with low-cost MVP interviews');
+      if (data.focus.includes('Demand')) opp.push('Deep-dive into demand now');
+      
+      // score calculation (0-100)
+      let score = 50; // base
+      if (probClarity === 'High') score += 12; else if (probClarity === 'Moderate') score += 5; else score -= 8;
+      if (audienceSpecific === 'High') score += 12; else if (audienceSpecific === 'Moderate') score += 4; else score -= 8;
+      if (compIntensity === 'Low') score += 8; else if (compIntensity === 'High') score -= 12;
+      if (monetPotential.includes('High')) score += 12; else if (monetPotential.includes('Medium')) score += 5; else score -= 6;
+      if (data.budget !== 'Unknown' && parseInt(data.budget.replace(/[^0-9]/g,'')) > 30000) score += 6;
+      if (data.stage === 'Early Revenue') score += 10; else if (data.stage === 'MVP Stage') score += 5;
+      
+      score = Math.min(99, Math.max(12, Math.round(score)));
+
+      // Generate cards content
+      return {
+        score: score,
+        sections: [
+          { title: '📌 Problem-Solution Fit', content: `Clarity: ${probClarity}. The problem ${probClarity==='High'?'resonates well':'needs more definition'}.` },
+          { title: '📊 Market Demand Overview', content: `Industry: ${data.industry}. Demand appears ${audienceSpecific==='High'?'specific and reachable':'broad; narrow down for precision'}.` },
+          { title: '🎯 Target Audience Clarity', content: `Audience specificity: ${audienceSpecific}.` },
+          { title: '⚔️ Competition Analysis', content: `Intensity: ${compIntensity}. Competitors: ${data.competitors || 'none listed'}.` },
+          { title: '💰 Monetization Potential', content: `${monetPotential}. Model: ${data.revenueModel}.` },
+          { title: '💪 Strengths', content: strengths.length ? strengths.join('; ') : 'No standout strength yet — refine inputs.' },
+          { title: '⚠️ Risks & Weaknesses', content: risks.length ? risks.join('; ') : 'No major red flags, but stay curious.' },
+          { title: '✨ Opportunities', content: opp.length ? opp.join('; ') : 'Explore adjacent markets or customer segments.' },
+          { title: '🧠 Strategic Recommendations', content: `Based on ${data.focus}, focus on ${data.stage === 'Idea Stage'?'problem interviews':data.stage==='MVP Stage'?'building landing page':'scaling channels'}.` },
+          { title: '⏩ Next Action Steps', content: `1. Validate problem with 10 interviews. 2. Create solution demo. 3. Revisit score in 2 weeks.` }
+        ]
+      };
+    }
+
+    function renderReport(report) {
+      viabilitySpan.innerText = report.score + '%';
+      progressFill.style.width = report.score + '%';
+      let htmlStr = '';
+      report.sections.forEach(s => {
+        htmlStr += `<div class="info-card" id="card-${Math.random().toString(36)}"><h4>${s.title}</h4><p>${s.content}</p><button class="copy-btn" data-copy="${s.title.replace(/[^a-z0-9]/gi,'')}">📋 Copy section</button></div>`;
+      });
+      analysisCards.innerHTML = htmlStr;
+
+      // attach copy to each section button
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const cardText = e.target.closest('.info-card')?.querySelector('p')?.innerText || '';
+          navigator.clipboard?.writeText(cardText).catch(() => alert('Press Ctrl+C'));
+        });
+      });
+      outputDiv.style.display = 'block';
+    }
+
+    // main validation trigger
+    validateBtn.addEventListener('click', () => {
+      const data = getInputs();
+      if (!data.name || data.name === 'Unnamed idea' || !data.problem || data.problem === 'Not specified' || !data.audience || data.audience === 'Not specified') {
+        alert('Please fill in Idea Name, Problem, and Target Audience (at least).');
+        return;
+      }
+      const report = generateReport(data);
+      renderReport(report);
+    });
+
+    // copy all
+    copyAllBtn.addEventListener('click', () => {
+      let allText = '';
+      document.querySelectorAll('.info-card p').forEach(p => allText += p.innerText + '\n----\n');
+      navigator.clipboard?.writeText(allText).then(() => alert('All sections copied!')).catch(() => alert('Manually select text.'));
+    });
+
+    // optional: prefill some demo data for first visit (but keep it clean)
+  })();
+</script>
+<!-- no extra, pure -->
+</body>
+</html>
+```
